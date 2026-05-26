@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Google I/O 2026 — Agentic AI Era</title>
+  <meta name="description" content="Apuntes personales de Google I/O 2026 — agentes, workflows con IA, herramientas para developers y qué aprender como dev junior.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ==============================
+       NAVIGATION
+  ============================== -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">
+        <span class="brand-dot" style="background:var(--blue)"></span>
+        <span class="brand-dot" style="background:var(--red)"></span>
+        <span class="brand-dot" style="background:var(--yellow)"></span>
+        <span class="brand-dot" style="background:var(--green)"></span>
+        <span class="mono">I/O '26</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#big-idea">Big Idea</a>
+        <a href="#keynotes">Keynotes</a>
+        <a href="#sessions">Sessions</a>
+        <a href="#concepts">Concepts</a>
+        <a href="#diagrams">Diagrams</a>
+        <a href="#tools">Tools</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#sources">Sources</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==============================
+       HERO
+  ============================== -->
+  <section id="hero">
+    <div class="hero-dots"></div>
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="container hero-content">
+      <p class="hero-eyebrow mono">Google I/O 2026 &mdash; Apuntes personales de dev junior</p>
+      <h1 class="hero-title">Agentic AI Era</h1>
+      <p class="hero-sub">Recap personal de Google I/O 2026: anuncios confirmados, ideas clave, herramientas para developers y qué aprender como dev junior en la era de agentes.</p>
+      <div class="hero-meta mono">19-20 mayo 2026 &nbsp;·&nbsp; 6 charlas &nbsp;·&nbsp; Juan Constantín — ORT University Uruguay</div>
+      <div class="hero-badges">
+        <span class="badge blue">Agentic AI</span>
+        <span class="badge red">Gemini</span>
+        <span class="badge yellow">Antigravity</span>
+        <span class="badge green">AI Studio</span>
+        <span class="badge blue">Chrome DevTools</span>
+        <span class="badge red">MCP</span>
+        <span class="badge yellow">Cloud Run</span>
+        <span class="badge green">Developer Productivity</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="agent-map">
+        <div class="agent-node node-intent">
+          <span class="mono">Intent</span>
+          <strong>Objetivo</strong>
+        </div>
+        <div class="agent-node node-plan">
+          <span class="mono">Plan</span>
+          <strong>Pasos</strong>
+        </div>
+        <div class="agent-node node-tools">
+          <span class="mono">Tools</span>
+          <strong>MCP/API</strong>
+        </div>
+        <div class="agent-node node-verify">
+          <span class="mono">Verify</span>
+          <strong>Tests</strong>
+        </div>
+        <div class="agent-core">
+          <span class="mono">Agentic loop</span>
+          <strong>Actúa + revisa</strong>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span class="mono">scroll</span>
+      <span class="scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- ==============================
+       01 — BIG IDEA
+  ============================== -->
+  <section id="big-idea" class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">01</span>
+        <div>
+          <h2>De chatbots a agentes</h2>
+          <p class="section-desc">El cambio central de Google I/O 2026 — IA que actúa, no solo responde.</p>
+        </div>
+      </div>
+
+      <div class="comparison-grid">
+        <div class="cmp-card cmp-old fade-up">
+          <span class="cmp-label mono">Antes — Chatbot</span>
+          <div class="flow-col">
+            <div class="fn fn-muted">Usuario</div>
+            <div class="fc"></div>
+            <div class="fn fn-muted">Pregunta</div>
+            <div class="fc"></div>
+            <div class="fn fn-muted">IA responde</div>
+            <div class="fc"></div>
+            <div class="fn fn-muted">Respuesta</div>
+          </div>
+          <p class="cmp-note">Sincrónico. Un turno. Pasivo.<br>Vos preguntás — la IA responde — vos actuás.</p>
+        </div>
+
+        <div class="cmp-vs mono fade-up">vs</div>
+
+        <div class="cmp-card cmp-new fade-up">
+          <span class="cmp-label mono">Ahora — Agente</span>
+          <div class="flow-col">
+            <div class="fn">Usuario</div>
+            <div class="fc fc-active"></div>
+            <div class="fn fn-blue">Objetivo</div>
+            <div class="fc fc-active"></div>
+            <div class="fn fn-blue">Plan</div>
+            <div class="fc fc-active"></div>
+            <div class="fn fn-blue">Herramientas + Acciones</div>
+            <div class="fc fc-active"></div>
+            <div class="fn fn-green">Resultado</div>
+            <div class="fc fc-active"></div>
+            <div class="fn fn-yellow">Revisión humana</div>
+          </div>
+          <p class="cmp-note">Asíncrono. Multi-step. Proactivo.<br>Vos dás un objetivo — el agente ejecuta.</p>
+        </div>
+      </div>
+
+      <blockquote class="big-quote fade-up">
+        <span class="bq-bar"></span>
+        <p>"La industria está pasando de IA que responde a IA que ayuda a ejecutar tareas — y eso cambia todo sobre cómo se construye software."</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ==============================
+       02 — KEYNOTES
+  ============================== -->
+  <section id="keynotes" class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">02</span>
+        <div>
+          <h2>Keynotes</h2>
+          <p class="section-desc">Dos sesiones que marcaron la dirección del evento.</p>
+        </div>
+      </div>
+
+      <div class="keynote-grid">
+        <div class="keynote-card fade-up">
+          <div class="kn-stripe red-stripe"></div>
+          <span class="mono kn-label">Google Keynote</span>
+          <h3>El ecosistema integrado con IA</h3>
+          <p>Gemini integrado en productos como Search, YouTube, Docs, Gmail, Chrome y Android. La visión: IA proactiva, con contexto, capaz de ayudar a realizar tareas reales en lugar de solo responder prompts.</p>
+          <div class="topic-pills">
+            <span>Gemini 3.5 Flash</span><span>Gemini Omni</span>
+            <span>Gemini Spark</span><span>AI Search</span>
+            <span>AI Mode</span><span>Ask YouTube</span><span>Docs Live</span>
+            <span>Google Pics</span><span>Universal Cart Protocol</span>
+            <span>Information Agents</span>
+          </div>
+        </div>
+
+        <div class="keynote-card fade-up">
+          <div class="kn-stripe blue-stripe"></div>
+          <span class="mono kn-label">Developer Keynote</span>
+          <h3>Construir con agentes</h3>
+          <p>Herramientas y un nuevo modelo mental para el desarrollo de software. Los agentes pueden planificar, implementar, probar y ayudar a deployar. El rol del developer se mueve hacia diseño, orquestación y revisión — no solo escribir cada línea.</p>
+          <div class="topic-pills">
+            <span>Antigravity 2.0</span><span>Google AI Studio</span>
+            <span>Gemini API</span><span>Managed Agents</span><span>Antigravity SDK</span>
+            <span>WebMCP</span><span>Chrome DevTools for agents</span>
+            <span>Modern Web Guidance</span><span>Android with AI</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       03 — SESSIONS
+  ============================== -->
+  <section id="sessions" class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">03</span>
+        <div>
+          <h2>Charlas</h2>
+          <p class="section-desc">Seis charlas sobre agentes, AI workflows y el futuro de la ingeniería de software.</p>
+        </div>
+      </div>
+
+      <div class="sessions-list">
+
+        <!-- SESSION 01 -->
+        <div class="sess-item fade-up" data-c="blue">
+          <div class="sess-header">
+            <span class="sess-num mono">01</span>
+            <div class="sess-title-area">
+              <h3>Defining the agentic AI era</h3>
+              <p>Panel con los líderes técnicos más importantes de Google sobre qué significa la era agéntica.</p>
+              <div class="sess-tags">
+                <span>Gemini Spark</span><span>Async agents</span><span>Tool use</span>
+                <span>Machine-readable context</span><span>Bespoke software</span>
+              </div>
+            </div>
+            <button class="sess-toggle" aria-expanded="false" aria-label="Expandir">+</button>
+          </div>
+          <div class="sess-body">
+            <div class="sess-body-inner">
+              <p class="sess-summary">Panel con Koray Kavukcuoglu (CTO DeepMind), Jeff Dean (Chief Scientist), Liz Reid (Head of Search) y Josh Woodward (VP Google Labs). Sin slides — conversación directa sobre el estado y la dirección de la era agéntica.</p>
+
+              <div class="sess-detail-cols">
+                <div class="sess-detail-col">
+                  <h4>Ideas principales</h4>
+                  <ul class="sess-detail-list">
+                    <li>La IA pasa de <strong>responder</strong> a <strong>ejecutar tareas</strong> — el shift central de 2026</li>
+                    <li><strong>Trabajo asíncrono:</strong> dás un objetivo, el agente trabaja en segundo plano, volvés al resultado</li>
+                    <li>Las <strong>herramientas</strong> (no los modelos) son el próximo cuello de botella — herramientas internas de Google mejoraron 10–20x reescribiéndolas con agentes</li>
+                    <li>El contexto debe ser <strong>machine-readable:</strong> specs estructuradas para humanos y modelos por igual</li>
+                    <li>El rol del developer se mueve hacia <strong>diseño, revisión y orquestación</strong></li>
+                    <li>La velocidad de un agente depende de cuánto trabajo le sacás al usuario — una tarea larga puede esperar más</li>
+                  </ul>
+                </div>
+                <div class="sess-detail-col">
+                  <h4>Conceptos del panel</h4>
+                  <ul class="sess-detail-list">
+                    <li><strong>Gemini Spark</strong> — agente personal always-on, trabaja en segundo plano, notifica cuando termina. Casos de uso: borradores de email, actualizaciones diarias, documentos como primer borrador</li>
+                    <li><strong>Tool use</strong> — los agentes dependen de APIs, bases de datos y file systems para funcionar. Herramientas lentas se convierten en el cuello de botella</li>
+                    <li><strong>Machine-readable context</strong> — design files como <span class="mono-inline">.nd</span> que modelos pueden leer y ejecutar directamente (proyecto Stitch de Google Labs)</li>
+                    <li><strong>Bespoke software</strong> — software a medida para una sola persona o contexto, posible porque el costo de crear está cayendo</li>
+                    <li><strong>Agent orchestration</strong> — orquestar cientos de agentes en paralelo. Demo en I/O: pedirle a Antigravity que construya un sistema operativo funcional</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sess-junior-box">
+                <span class="sess-junior-label mono">qué me sirve como junior</span>
+                <p>El framework conceptual más importante del evento. La idea del trabajo asíncrono ya la puedo aplicar: dar un objetivo claro a la IA, dejar que trabaje en múltiples pasos, revisar el resultado. No interacción sincrónica — objetivos claros con revisión al final.</p>
+              </div>
+
+              <div class="sess-key">
+                <span class="sess-key-bar"></span>
+                <p>"La era agéntica no es sobre IA reemplazando developers — es sobre IA tomando la ejecución repetitiva para que los developers puedan dedicar su tiempo al diseño, el criterio y las cosas que realmente requieren un humano."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SESSION 02 -->
+        <div class="sess-item fade-up" data-c="red">
+          <div class="sess-header">
+            <span class="sess-num mono">02</span>
+            <div class="sess-title-area">
+              <h3>Supercharge your AI coding workflow with Chrome DevTools for agents</h3>
+              <p>Cómo integrar Chrome DevTools con agentes para crear un ciclo cerrado de detección y corrección de errores.</p>
+              <div class="sess-tags">
+                <span>Closed feedback loop</span><span>Runtime data</span><span>MCP Server</span>
+                <span>Puppeteer</span><span>a11y debugging</span><span>LCP optimization</span>
+              </div>
+            </div>
+            <button class="sess-toggle" aria-expanded="false" aria-label="Expandir">+</button>
+          </div>
+          <div class="sess-body">
+            <div class="sess-body-inner">
+              <p class="sess-summary">Cómo los agentes de IA pueden usar Chrome DevTools para detectar errores, analizar performance y proponer correcciones — todo en un ciclo cerrado sin intervención manual.</p>
+
+              <div class="sess-detail-cols">
+                <div class="sess-detail-col">
+                  <h4>El closed feedback loop</h4>
+                  <ul class="sess-detail-list">
+                    <li>Flujo completo: <span class="mono-inline">Coding agent → DevTools for agents → Skills → MCP Server → Puppeteer → Chrome</span></li>
+                    <li>El agente <strong>detecta el error</strong> → lo inspecciona con <strong>runtime data</strong> → propone y ejecuta la solución → <strong>verifica el resultado</strong></li>
+                    <li>La diferencia respecto a antes: el ciclo era manual — ahora el agente cierra el loop solo</li>
+                    <li>Ejemplo: prompt "please fix the app error when signing up" → agente detecta el error en runtime → lo corrige sin intervención</li>
+                  </ul>
+                  <h4 style="margin-top:1.25rem">Prompt malo vs. bueno</h4>
+                  <div class="sess-code-block">
+                    <div class="code-row bad"><span class="mono-inline code-label bad-label">❌</span> "improve the performance"</div>
+                    <div class="code-row good"><span class="mono-inline code-label good-label">✅</span> "go to localhost, run a performance trace, and act on all findings"</div>
+                  </div>
+                </div>
+                <div class="sess-detail-col">
+                  <h4>Skills disponibles</h4>
+                  <ul class="sess-detail-list">
+                    <li><strong>chrome-devtools</strong> — troubleshooting general</li>
+                    <li><strong>chrome-devtools-cli</strong> — acceso desde CLI, persistir acciones como scripts reutilizables</li>
+                    <li><strong>a11y-debugging</strong> — debugging de accesibilidad (WCAG)</li>
+                    <li><strong>memory-leak-debugging</strong> — detección de memory leaks</li>
+                    <li><strong>debug-optimize-lcp</strong> — optimización de Largest Contentful Paint</li>
+                  </ul>
+                  <h4 style="margin-top:1.25rem">Use cases</h4>
+                  <ul class="sess-detail-list">
+                    <li>Input automation</li>
+                    <li>Navigation automation</li>
+                    <li>Emulation (responsive, network throttle)</li>
+                    <li>Performance analysis</li>
+                    <li>Network inspection</li>
+                    <li>Debugging de errores en runtime</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sess-junior-box">
+                <span class="sess-junior-label mono">qué me sirve como junior</span>
+                <p>El patrón de "dar un prompt concreto con una acción específica" es aplicable a cualquier herramienta de IA, no solo DevTools. Cuando construya apps web, un agente con DevTools puede detectar problemas de performance y accesibilidad automáticamente — sin que yo tenga que revisar todo a mano.</p>
+              </div>
+
+              <div class="sess-key">
+                <span class="sess-key-bar"></span>
+                <p>"La IA no solo sirve para generar código; también puede ayudar a entender, probar y corregir aplicaciones usando las mismas herramientas de debugging que ya conocés."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SESSION 03 -->
+        <div class="sess-item fade-up" data-c="yellow">
+          <div class="sess-header">
+            <span class="sess-num mono">03</span>
+            <div class="sess-title-area">
+              <h3>Build core skills to thrive as an AI-era developer</h3>
+              <p>Qué habilidades necesita un developer en la era IA — y por qué los fundamentos son más críticos que nunca.</p>
+              <div class="sess-tags">
+                <span>Productivity paradox</span><span>Control, not vibes</span>
+                <span>Delegate tasks, not judgment</span><span>Evals</span>
+                <span>Specs as deliverable</span><span>T-shaped developer</span>
+              </div>
+            </div>
+            <button class="sess-toggle" aria-expanded="false" aria-label="Expandir">+</button>
+          </div>
+          <div class="sess-body">
+            <div class="sess-body-inner">
+              <p class="sess-summary">El mensaje central: los fundamentos no se hacen menos importantes con la IA — se hacen más importantes. Son el criterio con el que revisás y validás lo que genera la IA.</p>
+
+              <div class="sess-detail-cols">
+                <div class="sess-detail-col">
+                  <h4>Ideas principales</h4>
+                  <ul class="sess-detail-list">
+                    <li><strong>Productivity paradox:</strong> más velocidad con IA no equivale a mejores resultados sin criterio técnico sólido</li>
+                    <li><strong>Control, not vibes:</strong> usar IA con intención clara, no solo aceptar lo que genera porque "parece correcto"</li>
+                    <li><strong>Delegate tasks, not judgment:</strong> podés delegar la implementación, pero no la decisión de si es correcta o si está bien diseñada</li>
+                    <li><strong>Intent → implementation:</strong> primero definí qué querés construir y por qué. Después usá IA para implementarlo</li>
+                    <li><strong>Shift up:</strong> el developer pasa de escribir cada línea a definir intent y revisar implementation</li>
+                  </ul>
+                </div>
+                <div class="sess-detail-col">
+                  <h4>Prácticas concretas</h4>
+                  <ul class="sess-detail-list">
+                    <li><strong>Evals:</strong> definí qué output esperás antes de generar, para poder medir si el resultado es correcto. Sin evals, no sabés si mejoró o empeoró</li>
+                    <li><strong>Specs as deliverable:</strong> el spec de lo que querés construir es un entregable tan valioso como el código mismo. Un buen spec hace que la IA genere mejor</li>
+                    <li><strong>Productive struggle:</strong> el proceso de entender el problema es insustituible. No saltear la parte difícil delegándola completamente a la IA</li>
+                    <li><strong>T-shaped developer:</strong> especialización en un stack + suficiente amplitud para colaborar con agentes en distintos dominios</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sess-junior-box">
+                <span class="sess-junior-label mono">qué me sirve como junior</span>
+                <p>Confirma que vale la pena profundizar en los fundamentos, no correr detrás de cada herramienta nueva. SQL, REST APIs, testing, debugging, Clean Architecture — eso es el criterio con el que reviso lo que genera la IA. Un junior que entiende lo que acepta vale infinitamente más que uno que solo pega código.</p>
+              </div>
+
+              <div class="sess-key">
+                <span class="sess-key-bar"></span>
+                <p>"Los fundamentos son el criterio para evaluar lo que genera la IA. Sin esa base, no podés distinguir si lo que te dio está bien o mal."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SESSION 04 -->
+        <div class="sess-item fade-up" data-c="green">
+          <div class="sess-header">
+            <span class="sess-num mono">04</span>
+            <div class="sess-title-area">
+              <h3>Software engineering at the tipping point</h3>
+              <p>Visión macro del cambio estructural en la ingeniería de software — el tipping point ya ocurrió.</p>
+              <div class="sess-tags">
+                <span>System thinking</span><span>Conway's Law</span><span>Validation</span>
+                <span>Abstraction</span><span>Isolation</span><span>Vibe coding risk</span>
+              </div>
+            </div>
+            <button class="sess-toggle" aria-expanded="false" aria-label="Expandir">+</button>
+          </div>
+          <div class="sess-body">
+            <div class="sess-body-inner">
+              <p class="sess-summary">Charla más reflexiva que técnica. El "tipping point" ya ocurrió — la IA cambió de forma permanente cómo se construye software. El riesgo no es quedarse sin trabajo, sino construir sin entender.</p>
+
+              <div class="sess-detail-cols">
+                <div class="sess-detail-col">
+                  <h4>El cambio estructural</h4>
+                  <ul class="sess-detail-list">
+                    <li>El <strong>tipping point ya ocurrió:</strong> la IA superó el umbral donde cambió el flujo de trabajo del developer de forma irreversible</li>
+                    <li><strong>Vibe coding risk:</strong> aceptar código generado sin entenderlo funciona hasta que no funciona — en producción, con datos reales</li>
+                    <li>El developer como <strong>árbitro de calidad:</strong> menos escritura manual de boilerplate, más diseño, revisión y criterio</li>
+                    <li><strong>Arquitectura</strong> es la habilidad que más crece en valor — los agentes implementan, pero no diseñan sistemas correctamente solos</li>
+                  </ul>
+                </div>
+                <div class="sess-detail-col">
+                  <h4>Conceptos de la charla</h4>
+                  <ul class="sess-detail-list">
+                    <li><strong>System thinking:</strong> pensar en sistemas completos — cómo interactúan los componentes, no solo cómo funciona cada uno</li>
+                    <li><strong>Conway's Law:</strong> la arquitectura del software tiende a reflejar la estructura de comunicación del equipo — relevante para sistemas multi-agente</li>
+                    <li><strong>Validation:</strong> verificar sistemáticamente que lo que generó la IA cumple los requisitos, no solo que "parece funcionar"</li>
+                    <li><strong>Abstraction + Isolation:</strong> niveles correctos de abstracción y separación de responsabilidades para que los agentes operen eficientemente sin romper el sistema</li>
+                    <li><strong>Intellectual control:</strong> el developer mantiene el control conceptual del sistema aunque no escriba cada línea</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sess-junior-box">
+                <span class="sess-junior-label mono">qué me sirve como junior</span>
+                <p>Arquitectura y diseño de sistemas son las habilidades que más van a crecer en valor. Como junior que está construyendo sus primeras apps, vale la pena dedicar tiempo a Clean Architecture, patrones de diseño y cómo se conectan los sistemas — no solo a sintaxis y frameworks.</p>
+              </div>
+
+              <div class="sess-key">
+                <span class="sess-key-bar"></span>
+                <p>"El trabajo del developer está cambiando: menos código repetitivo, más diseño, revisión, criterio y arquitectura. La arquitectura es la habilidad que más crece en valor en la era IA."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SESSION 05 -->
+        <div class="sess-item fade-up" data-c="blue">
+          <div class="sess-header">
+            <span class="sess-num mono">05</span>
+            <div class="sess-title-area">
+              <h3>Agent-first workflows from prompt to production</h3>
+              <p>Cómo llevar el desarrollo con agentes desde una idea inicial hasta producción sobre Google Cloud.</p>
+              <div class="sess-tags">
+                <span>CI Agent</span><span>CD Agent</span><span>Remediation Agent</span>
+                <span>A2A</span><span>Cloud Run</span><span>Cloud Build</span><span>Data Agent Kit</span>
+              </div>
+            </div>
+            <button class="sess-toggle" aria-expanded="false" aria-label="Expandir">+</button>
+          </div>
+          <div class="sess-body">
+            <div class="sess-body-inner">
+              <p class="sess-summary">Speakers: Richard Seroter, Christina Lin, Denise Kwan. Mostraron un pipeline completo con tres tipos de agentes especializados que trabajan en coordinación sobre Google Cloud. El punto central: la velocidad del desarrollo agéntico no sirve si el proyecto se tranca al llegar a producción.</p>
+
+              <div class="sess-detail-cols">
+                <div class="sess-detail-col">
+                  <h4>Los tres agentes del pipeline</h4>
+                  <ul class="sess-detail-list">
+                    <li><strong>CI Agent:</strong> revisa cambios, ejecuta builds y tests, decide el alcance del pipeline (frontend / backend / security), actualiza PRs en GitHub y notifica en Slack</li>
+                    <li><strong>CD Agent:</strong> evalúa si algo puede desplegarse, analiza riesgos, consulta contexto histórico antes del deploy. No despliega "a ciegas"</li>
+                    <li><strong>Remediation Agent:</strong> funciona 24/7 como SRE automatizado. Detecta fallas en producción, investiga la causa raíz y ayuda a corregirlas</li>
+                    <li><strong>A2A (Agent to Agent):</strong> los agentes se comunican entre ellos y delegan trabajo. CI Agent → CD Agent → Remediation Agent</li>
+                  </ul>
+                </div>
+                <div class="sess-detail-col">
+                  <h4>Stack de herramientas</h4>
+                  <ul class="sess-detail-list">
+                    <li><strong>Google Cloud MCP Servers:</strong> conectan agentes con servicios reales de Google Cloud — le dan "manos" al agente para interactuar con infra</li>
+                    <li><strong>Cloud Run:</strong> donde corren los agentes CI y CD como servicios desplegados y escalables</li>
+                    <li><strong>Cloud Build:</strong> ejecuta pipelines de build, tests y validaciones disparados por el CI Agent</li>
+                    <li><strong>Artifact Registry:</strong> guarda imágenes de contenedores listas para deploy</li>
+                    <li><strong>GitHub + Slack:</strong> canales de input y notificaciones — el agente recibe eventos y manda updates</li>
+                    <li><strong>Data Agent Kit:</strong> permite que un agente consulte datos, descubra schemas y use GenAI sobre datos reales del entorno</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sess-junior-box">
+                <span class="sess-junior-label mono">qué me sirve como junior</span>
+                <p>El patrón CI/CD con agentes es el futuro del deployment. Entender cómo funciona Cloud Build y Cloud Run, y cómo conectar agentes con GitHub, es directamente aplicable para llevar proyectos propios a producción. Human-in-the-loop sigue siendo esencial — el agente propone, el humano decide en los puntos críticos.</p>
+              </div>
+
+              <div class="sess-key">
+                <span class="sess-key-bar"></span>
+                <p>"Un agente en producción no es solo un prompt: es un sistema capaz de razonar, usar herramientas, colaborar con otros agentes y ser supervisado durante todo el ciclo de vida del software."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SESSION 06 -->
+        <div class="sess-item fade-up" data-c="red">
+          <div class="sess-header">
+            <span class="sess-num mono">06</span>
+            <div class="sess-title-area">
+              <h3>Build next-gen AI experiences with Google AI Studio and Antigravity</h3>
+              <p>Cómo pasar de un prototipo rápido en AI Studio a un proyecto real en Antigravity.</p>
+              <div class="sess-tags">
+                <span>Implementation Plan First</span><span>Subagents</span><span>Permissions</span>
+                <span>Worktrees</span><span>Slash commands</span><span>Browser testing</span><span>Artifacts</span>
+              </div>
+            </div>
+            <button class="sess-toggle" aria-expanded="false" aria-label="Expandir">+</button>
+          </div>
+          <div class="sess-body">
+            <div class="sess-body-inner">
+              <p class="sess-summary">Tagline oficial: <em>"Scaling vibe-coded prototypes into production requires a new class of tools."</em> La idea central: AI Studio explora y prototipa; Antigravity transforma ese prototipo en un proyecto real con agentes, arquitectura, testing y deploy.</p>
+
+              <div class="sess-detail-cols">
+                <div class="sess-detail-col">
+                  <h4>Google AI Studio</h4>
+                  <ul class="sess-detail-list">
+                    <li>Explorar y prototipar rápido con Gemini — sin setup, directo al navegador</li>
+                    <li>Conectar con datos reales: dashboard conectado a Google Sheets con actualización en tiempo real</li>
+                    <li><strong>Agents Focus Group:</strong> crear múltiples agentes con perfiles distintos (Skeptical CDO, UX Lead, Tech Adopter, Value Max...) para evaluar un producto desde múltiples perspectivas simultáneamente</li>
+                    <li>Exportar a Antigravity con contexto completo — el agente no arranca "ciego"</li>
+                  </ul>
+                  <h4 style="margin-top:1.25rem">Slash commands en Antigravity</h4>
+                  <ul class="sess-detail-list">
+                    <li><span class="mono-inline">/goal</span> — definir el objetivo claro antes de empezar</li>
+                    <li><span class="mono-inline">/grill-me</span> — el agente cuestiona tu idea y hace preguntas duras</li>
+                    <li><span class="mono-inline">/schedule</span> — programar una tarea para después</li>
+                    <li><span class="mono-inline">/browser</span> — activar capacidades del navegador</li>
+                  </ul>
+                </div>
+                <div class="sess-detail-col">
+                  <h4>Antigravity 2.0 — novedades</h4>
+                  <ul class="sess-detail-list">
+                    <li><strong>Implementation Plan First:</strong> antes de tocar código, el agente planifica — qué archivos modificar, qué componentes crear, qué riesgos hay, cómo validar. Primero piensa. Recién después implementa</li>
+                    <li><strong>Subagents:</strong> agentes separados para tareas específicas. Ejemplo: Core Features / Ecosystem / Design / Animations / Testing — cada uno con un objetivo claro</li>
+                    <li><strong>Permissions:</strong> control granular de qué puede hacer cada agente — terminal, archivos, navegador, confirmación antes de ejecutar comandos peligrosos</li>
+                    <li><strong>Worktree support:</strong> trabajar en ramas separadas sin romper el proyecto principal</li>
+                    <li><strong>Browser testing:</strong> el agente abre la app, hace clicks, completa formularios y revisa errores visuales</li>
+                    <li><strong>Artifacts:</strong> salidas del agente (código, planes, documentos, previews) que quedan como objetos separados de la conversación</li>
+                    <li><strong>Scheduled tasks + background tasks:</strong> el agente puede ejecutar <span class="mono-inline">npm run dev</span> en segundo plano mientras sigue trabajando</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="sess-junior-box">
+                <span class="sess-junior-label mono">qué me sirve como junior</span>
+                <p>Implementation Plan First es una práctica que puedo adoptar ya, sin necesitar Antigravity: antes de pedirle a la IA que implemente algo, le pido que planifique primero. AI Studio es gratuito y el punto de entrada más accesible — el primer paso antes de construir cualquier proyecto con IA.</p>
+              </div>
+
+              <div class="sess-key">
+                <span class="sess-key-bar"></span>
+                <p>"AI Studio es para convertir ideas en prototipos rápido. Antigravity es para llevar esos prototipos a proyectos reales usando agentes que planifican, escriben código, prueban y automatizan."</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- .sessions-list -->
+    </div>
+  </section>
+
+  <!-- ==============================
+       04 — CORE CONCEPTS
+  ============================== -->
+  <section id="concepts" class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">04</span>
+        <div>
+          <h2>Conceptos clave</h2>
+          <p class="section-desc">Términos del evento — qué son, por qué importan, un ejemplo.</p>
+        </div>
+      </div>
+
+      <div class="concepts-grid">
+
+        <div class="concept-card fade-up" data-b="blue">
+          <h4>Agentic AI</h4>
+          <p>IA que planifica, usa herramientas y completa tareas de múltiples pasos de forma autónoma — no solo genera una respuesta a un prompt.</p>
+          <span class="mono concept-eg">dar un objetivo, no una pregunta</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="red">
+          <h4>AI Agent</h4>
+          <p>Software que percibe un entorno, toma decisiones y ejecuta acciones para alcanzar un objetivo usando herramientas externas.</p>
+          <span class="mono concept-eg">CI agent, changelog agent, review agent</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="yellow">
+          <h4>Agentic Workflow</h4>
+          <p>Flujo multi-agente donde cada agente tiene una responsabilidad clara y colaboran en una tarea compleja.</p>
+          <span class="mono concept-eg">CI Agent → CD Agent → Remediation</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="green">
+          <h4>Gemini API</h4>
+          <p>API de Google para integrar Gemini en apps propias. Tiene tier gratuito. Funciona con cualquier lenguaje via HTTP.</p>
+          <span class="mono concept-eg">ASP.NET Core → Gemini → feature IA</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="blue">
+          <h4>Google AI Studio</h4>
+          <p>Playground web para prototipar con Gemini rápido. Sin setup — escribís prompts, probás modelos, exportás API keys.</p>
+          <span class="mono concept-eg">validar ideas antes de construir</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="red">
+          <h4>Antigravity</h4>
+          <p>IDE agent-first de Google. Los agentes planifican, editan archivos, corren la app, testean en navegador y programan tareas — no solo autocomplete.</p>
+          <span class="mono concept-eg">IDE donde los agentes son parte central</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="yellow">
+          <h4>MCP</h4>
+          <p>Model Context Protocol — estándar para conectar modelos de IA con herramientas externas: DBs, APIs, file systems, servicios.</p>
+          <span class="mono concept-eg">USB para IA — enchufás una tool, el modelo la usa</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="green">
+          <h4>WebMCP</h4>
+          <p>MCP para el navegador. Las páginas web exponen herramientas estructuradas que los agentes llaman directamente sin scraping.</p>
+          <span class="mono concept-eg">booking.available() → agente la llama</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="blue">
+          <h4>Chrome DevTools for agents</h4>
+          <p>DevTools conectado a agentes via MCP. Los agentes ven errores de runtime, analizan performance y corrigen en un ciclo cerrado.</p>
+          <span class="mono concept-eg">detectar → inspeccionar → corregir → verificar</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="red">
+          <h4>Human-in-the-loop</h4>
+          <p>Puntos de control donde un humano revisa y aprueba antes de que el agente continúe — crítico para acciones irreversibles.</p>
+          <span class="mono concept-eg">agente propone deploy → humano aprueba</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="yellow">
+          <h4>A2A — Agent to Agent</h4>
+          <p>Comunicación directa entre agentes. Un agente puede delegar trabajo a otro especializado dentro del mismo pipeline.</p>
+          <span class="mono concept-eg">CI Agent avisa al CD Agent via A2A</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="green">
+          <h4>Prompt to production</h4>
+          <p>El flujo completo desde una idea o prompt hasta una app corriendo en producción — con agentes cubriendo cada etapa.</p>
+          <span class="mono concept-eg">idea → AI Studio → Antigravity → Cloud Run</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="blue">
+          <h4>Machine-readable context</h4>
+          <p>Specs y documentación estructuradas para que tanto humanos como modelos de IA puedan leerlos y actuar sobre ellos.</p>
+          <span class="mono concept-eg">design.nd → modelo lee → lo ejecuta</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="red">
+          <h4>Bespoke software</h4>
+          <p>Software creado bajo demanda para una persona o contexto específico — posible porque el costo de crear está cayendo.</p>
+          <span class="mono concept-eg">tus reglas exactas, para tu caso de uso</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="yellow">
+          <h4>Evals</h4>
+          <p>Evaluaciones sistemáticas de la calidad del output del modelo. Definís el output esperado primero, después medís si el modelo lo cumple.</p>
+          <span class="mono concept-eg">output esperado → correr eval → comparar</span>
+        </div>
+
+        <div class="concept-card fade-up" data-b="green">
+          <h4>Tool use</h4>
+          <p>El mecanismo por el que los agentes llaman herramientas externas — APIs, databases, search engines, file systems — para completar tareas.</p>
+          <span class="mono concept-eg">modelo llama función definida por mí</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       05 — DIAGRAMS
+  ============================== -->
+  <section id="diagrams" class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">05</span>
+        <div>
+          <h2>Diagramas</h2>
+          <p class="section-desc">Flujos y stacks clave del evento — en CSS puro.</p>
+        </div>
+      </div>
+
+      <div class="diagrams-grid">
+
+        <div class="diag-card fade-up">
+          <h3 class="diag-title">Prompt to Production</h3>
+          <div class="flow-v">
+            <div class="dn dn-start">Prompt / Idea</div>
+            <div class="da">↓</div>
+            <div class="dn dn-blue">Agente construye</div>
+            <div class="da">↓</div>
+            <div class="dn dn-blue">Tests / CI Agent</div>
+            <div class="da">↓</div>
+            <div class="dn dn-yellow">Cloud Build</div>
+            <div class="da">↓</div>
+            <div class="dn dn-yellow">Artifact Registry</div>
+            <div class="da">↓</div>
+            <div class="dn dn-green">Cloud Run</div>
+            <div class="da">↓</div>
+            <div class="dn dn-red">Monitoreo / Remediation</div>
+          </div>
+        </div>
+
+        <div class="diag-card fade-up">
+          <h3 class="diag-title">AI Studio → Antigravity</h3>
+          <div class="flow-v">
+            <div class="dn dn-start">Idea</div>
+            <div class="da">↓</div>
+            <div class="dn dn-blue">Google AI Studio</div>
+            <div class="da">↓</div>
+            <div class="dn dn-blue">Export con contexto completo</div>
+            <div class="da">↓</div>
+            <div class="dn dn-yellow">Antigravity 2.0</div>
+            <div class="da">↓</div>
+            <div class="dn dn-yellow">Subagents + Browser Testing</div>
+            <div class="da">↓</div>
+            <div class="dn dn-green">Cloud Run</div>
+          </div>
+        </div>
+
+        <div class="diag-card fade-up">
+          <h3 class="diag-title">Google Agentic Stack</h3>
+          <div class="flow-v">
+            <div class="dn dn-start">TPUs / Infrastructure</div>
+            <div class="da">↓</div>
+            <div class="dn dn-blue">Gemini Models</div>
+            <div class="da">↓</div>
+            <div class="dn dn-yellow">Antigravity · Spark · Search</div>
+            <div class="da">↓</div>
+            <div class="dn dn-green">Agentes usando herramientas (MCP)</div>
+            <div class="da">↓</div>
+            <div class="dn dn-end">Tarea completada</div>
+          </div>
+        </div>
+
+        <div class="diag-card fade-up">
+          <h3 class="diag-title">CI/CD Agent Pipeline (A2A)</h3>
+          <div class="flow-v">
+            <div class="dn dn-start">GitHub PR / Slack</div>
+            <div class="da">↓</div>
+            <div class="dn dn-blue">CI Agent → Scope decision</div>
+            <div class="da">↓</div>
+            <div class="dn dn-blue">Cloud Build + Tests</div>
+            <div class="da">↓</div>
+            <div class="dn dn-yellow">CD Agent → Risk scoring</div>
+            <div class="da">↓</div>
+            <div class="dn dn-green">Cloud Run deploy</div>
+            <div class="da">↓</div>
+            <div class="dn dn-red">Remediation Agent 24/7</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       06 — TOOLS
+  ============================== -->
+  <section id="tools" class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">06</span>
+        <div>
+          <h2>Herramientas</h2>
+          <p class="section-desc">Stack presentado en el evento y cuándo vale la pena aprenderlas.</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Gemini API</h4>
+            <span class="tool-when when-now">Ahora</span>
+          </div>
+          <p class="tool-desc">API para integrar Gemini en apps propias. En I/O 2026 sumó Managed Agents: agentes que razonan, usan herramientas y ejecutan código en entornos aislados.</p>
+          <p class="tool-use">Agregar IA a proyectos propios: chatbots, RAG, análisis de texto, tool use y agentes supervisados.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Google AI Studio</h4>
+            <span class="tool-when when-now">Ahora</span>
+          </div>
+          <p class="tool-desc">Playground web para experimentar con Gemini sin escribir código. Ahora se conecta mejor con Antigravity, Workspace y prototipos Android.</p>
+          <p class="tool-use">Validar ideas con IA antes de construir la app y llevar prototipos hacia un proyecto real.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>AI coding tools</h4>
+            <span class="tool-when when-now">Ahora</span>
+          </div>
+          <p class="tool-desc">Copilot, Gemini Code Assist, Claude — autocompletado inteligente, generación de código, explicación de errores, refactors.</p>
+          <p class="tool-use">Multiplicar la productividad en el desarrollo diario. No reemplazan el criterio técnico — lo complementan.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Gemini Spark</h4>
+            <span class="tool-when when-medium">Limitado</span>
+          </div>
+          <p class="tool-desc">Agente personal always-on dentro de la Gemini App. Trabaja en segundo plano y notifica cuando termina.</p>
+          <p class="tool-use">Automatizar tareas recurrentes bajo dirección humana. Rollout inicial limitado a AI Ultra en EE.UU.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Firebase</h4>
+            <span class="tool-when when-medium">Mediano plazo</span>
+          </div>
+          <p class="tool-desc">Backend-as-a-Service de Google. Autenticación, Firestore, hosting, Cloud Functions, notificaciones y analytics.</p>
+          <p class="tool-use">Backend rápido para hackathons, MVPs y prototipos. Útil cuando la prioridad es llegar rápido a algo funcional.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Antigravity</h4>
+            <span class="tool-when when-medium">Mediano plazo</span>
+          </div>
+          <p class="tool-desc">Plataforma agent-first de Google: app de escritorio, CLI y SDK. Subagentes, worktrees, permisos, Artifacts, browser testing y scheduled tasks.</p>
+          <p class="tool-use">Transformar prototipos en proyectos reales con agentes que planifican, implementan, prueban y automatizan. Gemini CLI migra a Antigravity CLI el 18/06/2026.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Chrome DevTools for agents</h4>
+            <span class="tool-when when-medium">Mediano plazo</span>
+          </div>
+          <p class="tool-desc">DevTools integrado con agentes via MCP. Ciclo cerrado de detección y corrección de errores en apps web.</p>
+          <p class="tool-use">Debugging y optimización de apps web con agentes: performance, accesibilidad, memory leaks, errores de runtime.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Cloud Run</h4>
+            <span class="tool-when when-medium">Mediano plazo</span>
+          </div>
+          <p class="tool-desc">Servicio de Google Cloud para deployar contenedores sin gestionar servidores. Tiene tier gratuito limitado.</p>
+          <p class="tool-use">Llevar proyectos a producción en Google Cloud. Es donde corrían los agentes CI/CD del evento.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>AI Mode in Search</h4>
+            <span class="tool-when when-now">Ahora</span>
+          </div>
+          <p class="tool-desc">Search se mueve hacia una experiencia más conversacional y agéntica, con Gemini 3.5 Flash como modelo por defecto en AI Mode.</p>
+          <p class="tool-use">Entender cómo cambia la búsqueda: preguntas más largas, contexto multimodal, Information Agents y generative UI.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Google AI Ultra</h4>
+            <span class="tool-when when-later">Después</span>
+          </div>
+          <p class="tool-desc">Planes pagos con más uso de Gemini, Antigravity y herramientas creativas. Google anunció un tier de USD 100/mes con 5x Pro en Gemini app y Antigravity.</p>
+          <p class="tool-use">No es prioridad pagar ahora, pero sí entender costos y límites cuando un agente hace muchas llamadas al modelo.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Google APIs</h4>
+            <span class="tool-when when-medium">Mediano plazo</span>
+          </div>
+          <p class="tool-desc">Maps, Calendar, Sheets y más. APIs públicas para integrar funcionalidades de Google en apps propias.</p>
+          <p class="tool-use">Maps para ubicaciones en FulboUY, Calendar para GestorEventos, Sheets para dashboards de datos.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Google Cloud MCP Servers</h4>
+            <span class="tool-when when-later">Después</span>
+          </div>
+          <p class="tool-desc">MCP Servers para conectar agentes con servicios reales de Google Cloud. Le dan "manos" al agente para interactuar con infra.</p>
+          <p class="tool-use">Agentes que interactúan directamente con Cloud Run, Cloud Build, Artifact Registry y otras herramientas cloud.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>WebMCP</h4>
+            <span class="tool-when when-later">Después</span>
+          </div>
+          <p class="tool-desc">Propuesta de Google para que páginas web expongan herramientas estructuradas que agentes puedan llamar directamente desde el navegador.</p>
+          <p class="tool-use">Hacer apps web "consumibles" por agentes de forma estandarizada. Tecnología emergente, en etapa temprana.</p>
+        </div>
+
+        <div class="tool-card fade-up">
+          <div class="tool-head">
+            <h4>Gemma</h4>
+            <span class="tool-when when-later">Después</span>
+          </div>
+          <p class="tool-desc">Modelo open source de Google. Corre localmente en hardware accesible, sin necesidad de API externa.</p>
+          <p class="tool-use">IA offline para proyectos que requieren privacidad o no pueden depender de una API. Requiere más setup.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       07 — JUNIOR DEV LEARNINGS
+  ============================== -->
+  <section id="junior-dev" class="section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">07</span>
+        <div>
+          <h2>Qué aprendí como dev junior</h2>
+          <p class="section-desc">La parte que realmente importa para conseguir trabajo y ser efectivo.</p>
+        </div>
+      </div>
+
+      <div class="junior-grid">
+        <div class="jr-panel fade-up">
+          <div class="jr-panel-head">
+            <span class="jr-dot" style="background:var(--green)"></span>
+            <h3>Seguir construyendo estos <span class="tag-accent green-txt">fundamentos</span></h3>
+          </div>
+          <p class="jr-note">La IA no reemplaza los fundamentos — los amplifica. Los fundamentos son el <em>criterio</em> con el que evaluás lo que genera la IA.</p>
+          <ul class="arrow-list">
+            <li>Entender cada línea de código que enviás — siempre</li>
+            <li>SQL, REST APIs, auth, testing, Clean Architecture</li>
+            <li>Git workflows, code review, debugging</li>
+            <li>Patrones de diseño y separación de responsabilidades</li>
+            <li>System thinking: cómo interactúan los componentes</li>
+          </ul>
+        </div>
+
+        <div class="jr-panel fade-up">
+          <div class="jr-panel-head">
+            <span class="jr-dot" style="background:var(--blue)"></span>
+            <h3>Agregar estas <span class="tag-accent blue-txt">habilidades IA-nativas</span></h3>
+          </div>
+          <p class="jr-note">Los developers que prosperan combinan bases sólidas con la capacidad de guiar, dirigir y evaluar lo que producen los agentes.</p>
+          <ul class="arrow-list">
+            <li>Usar IA con criterio — no con vibes</li>
+            <li>Escribir prompts claros con contexto y restricciones</li>
+            <li>Crear specs machine-readable antes de codear</li>
+            <li>Pedir un plan antes de que empiece la implementación</li>
+            <li>Revisar outputs de IA como revisarías el PR de un junior</li>
+            <li>Validar todo con tests — nunca asumir que "parece correcto"</li>
+            <li>Entender MCP y cómo los agentes usan herramientas</li>
+            <li>Saber cómo deployar y monitorear en producción</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="insight-box fade-up">
+        <span class="mono insight-label">idea clave</span>
+        <p>El developer que <strong>entiende</strong> el código que generó la IA vale infinitamente más que el que solo lo acepta y pega.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       08 — ROADMAP
+  ============================== -->
+  <section id="roadmap" class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">08</span>
+        <div>
+          <h2>Roadmap de aprendizaje</h2>
+          <p class="section-desc">Qué aprender y en qué orden — después de Google I/O 2026.</p>
+        </div>
+      </div>
+
+      <div class="roadmap-grid">
+
+        <div class="rm-col fade-up" data-accent="blue">
+          <div class="rm-head">
+            <span class="rm-dot" style="background:var(--blue)"></span>
+            <div>
+              <h3>Core Stack</h3>
+              <span class="mono rm-tag">no negociable</span>
+            </div>
+          </div>
+          <ul class="rm-list">
+            <li>.NET / ASP.NET Core</li>
+            <li>React 18</li>
+            <li>SQL y bases de datos relacionales</li>
+            <li>Diseño de REST APIs</li>
+            <li>Testing (unit + integration)</li>
+            <li>Git y code review</li>
+            <li>Debugging</li>
+            <li>Clean Architecture</li>
+          </ul>
+        </div>
+
+        <div class="rm-col fade-up" data-accent="yellow">
+          <div class="rm-head">
+            <span class="rm-dot" style="background:var(--yellow)"></span>
+            <div>
+              <h3>AI Layer</h3>
+              <span class="mono rm-tag">diferenciador</span>
+            </div>
+          </div>
+          <ul class="rm-list">
+            <li>Gemini API</li>
+            <li>AI coding tools (Copilot / Claude)</li>
+            <li>Prompt engineering</li>
+            <li>MCP — construir un server simple</li>
+            <li>AI agents básicos</li>
+            <li>Evals</li>
+            <li>Agent orchestration</li>
+            <li>Google AI Studio</li>
+          </ul>
+        </div>
+
+        <div class="rm-col fade-up" data-accent="green">
+          <div class="rm-head">
+            <span class="rm-dot" style="background:var(--green)"></span>
+            <div>
+              <h3>Infra / Producción</h3>
+              <span class="mono rm-tag">completitud</span>
+            </div>
+          </div>
+          <ul class="rm-list">
+            <li>Docker</li>
+            <li>CI/CD con GitHub Actions</li>
+            <li>Cloud Run (primer deploy real)</li>
+            <li>Estrategia de deploy y rollback</li>
+            <li>Monitoring y logs</li>
+            <li>Security basics</li>
+            <li>Environment management</li>
+            <li>WebMCP (emergente)</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       09 — SOURCES
+  ============================== -->
+  <section id="sources" class="section section-alt">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-num mono">09</span>
+        <div>
+          <h2>Fuentes y estado</h2>
+          <p class="section-desc">Links oficiales y lecturas complementarias usadas para ordenar este recap.</p>
+        </div>
+      </div>
+
+      <div class="sources-grid">
+        <div class="source-card fade-up" data-kind="official">
+          <span class="source-kind mono">oficial</span>
+          <h3>Recap general de Google</h3>
+          <p>Lista oficial de anuncios de I/O 2026: Gemini 3.5 Flash, Gemini Omni, Search, Spark, Workspace, Flow y más.</p>
+          <a href="https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/" target="_blank" rel="noreferrer">Abrir fuente</a>
+        </div>
+
+        <div class="source-card fade-up" data-kind="official">
+          <span class="source-kind mono">oficial</span>
+          <h3>Developer highlights</h3>
+          <p>Antigravity 2.0, Managed Agents en Gemini API, AI Studio, Antigravity CLI, SDK e integraciones para developers.</p>
+          <a href="https://blog.google/innovation-and-ai/technology/developers-tools/google-io-2026-developer-highlights/" target="_blank" rel="noreferrer">Abrir fuente</a>
+        </div>
+
+        <div class="source-card fade-up" data-kind="official">
+          <span class="source-kind mono">oficial</span>
+          <h3>AI Search</h3>
+          <p>Nueva etapa de Search con AI Mode, Gemini 3.5 Flash, Information Agents, Personal Intelligence y experiencias agénticas.</p>
+          <a href="https://blog.google/products-and-platforms/products/search/search-io-2026/" target="_blank" rel="noreferrer">Abrir fuente</a>
+        </div>
+
+        <div class="source-card fade-up" data-kind="official">
+          <span class="source-kind mono">oficial</span>
+          <h3>Prompt to production</h3>
+          <p>Charla sobre llevar agentic coding a producción con Google Cloud, deploy, escalado, seguridad y mantenimiento.</p>
+          <a href="https://io.google/2026/explore/technical-session-46" target="_blank" rel="noreferrer">Abrir fuente</a>
+        </div>
+
+        <div class="source-card fade-up" data-kind="official">
+          <span class="source-kind mono">oficial</span>
+          <h3>Antigravity CLI</h3>
+          <p>Google anunció la transición desde Gemini CLI y Gemini Code Assist IDE extensions hacia Antigravity CLI el 18 de junio de 2026.</p>
+          <a href="https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/" target="_blank" rel="noreferrer">Abrir fuente</a>
+        </div>
+
+        <div class="source-card fade-up" data-kind="external">
+          <span class="source-kind mono">externo</span>
+          <h3>Recaps externos</h3>
+          <p>Tosea.ai y Pasquale Pillitteri ayudan a contrastar ideas, pero para disponibilidad, pricing y nombres de producto prioricé fuentes oficiales.</p>
+          <a href="https://tosea.ai/blog/google-io-2026-announcements-recap" target="_blank" rel="noreferrer">Tosea.ai</a>
+          <a href="https://pasqualepillitteri.it/en/news/2894/google-io-2026-recap-official-keynote-announcements" target="_blank" rel="noreferrer">Pasquale Pillitteri</a>
+        </div>
+      </div>
+
+      <div class="status-note fade-up">
+        <span class="mono insight-label">criterio</span>
+        <p><strong>Confirmado</strong>: Gemini 3.5 Flash, Antigravity 2.0 preview, AI Mode en Search, Managed Agents y cambios de suscripción. <strong>En rollout o limitado</strong>: Gemini Spark, Information Agents, varias funciones de Workspace y experiencias agénticas. <strong>Tentativo</strong>: datos no confirmados en páginas oficiales o reportados solo por prensa.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==============================
+       CONCLUSION
+  ============================== -->
+  <section id="conclusion" class="section conclusion">
+    <div class="container">
+      <div class="conclusion-inner fade-up">
+        <span class="mono conclusion-label">Google I/O 2026 — Reflexión final</span>
+        <h2>La oportunidad es real.</h2>
+        <p>Google I/O 2026 mostró que el desarrollo de software se mueve hacia un modelo agéntico: los developers no solo van a escribir código, sino también <strong>diseñar sistemas</strong>, <strong>guiar agentes</strong>, <strong>validar outputs</strong> y <strong>conectar herramientas</strong>.</p>
+        <p>La oportunidad para un dev junior no es saltear los fundamentos — es combinarlos con workflows IA-nativos. Los fundamentos te dan el criterio para saber cuándo el agente está equivocado. La IA te da la velocidad para construir lo que diseñás.</p>
+        <p>El objetivo después de este evento no es aprender todas las herramientas. Es elegir 1 o 2 que se conecten con mi stack actual (.NET, React, SQL) y construir algo concreto con ellas.</p>
+        <div class="conclusion-tags">
+          <span>Construir cosas que funcionen</span>
+          <span>Entender lo que enviás</span>
+          <span>Aprender agentes, no solo prompts</span>
+          <span>Deployar y medir</span>
+          <span>No dejar de debuggear</span>
+        </div>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <span class="mono">Juan Francisco Constantín &nbsp;·&nbsp; ORT University Uruguay &nbsp;·&nbsp; Google I/O 2026</span>
+    </footer>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
